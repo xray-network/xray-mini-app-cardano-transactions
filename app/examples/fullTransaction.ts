@@ -157,40 +157,57 @@ export const fullTransactionExample = {
       },
       withdrawals: [
         {
-          stake_address: stakingAddress,
+          stake_addr: stakingAddress,
           amount: "42000000",
         },
       ],
       certificates: [
         {
           index: 0,
-          type: "stake_delegation",
-          stake_address: stakingAddress,
-          pool_id: "pool1xrayexamplepool8v4c2x0z6l3k9j5h1g7f4d2s8a6p3o9i5u1y7",
+          type: "delegation",
+          info: {
+            stake_address: stakingAddress,
+            pool: "pool1xrayexamplepool8v4c2x0z6l3k9j5h1g7f4d2s8a6p3o9i5u1y7",
+          },
         },
         {
           index: 1,
           type: "vote_delegation",
-          drep_id: "drep1xrayexample8v4c2x0z6l3k9j5h1g7f4d2s8a6p3o9i5u1y7",
+          info: {
+            stake_address: stakingAddress,
+            drep_id: "drep1xrayexample8v4c2x0z6l3k9j5h1g7f4d2s8a6p3o9i5u1y7",
+          },
         },
       ],
       native_scripts: [
         {
           script_hash: "70".repeat(28),
-          type: "all",
-          required_signers: ["71".repeat(28), "72".repeat(28)],
+          script_json: {
+            type: "all",
+            scripts: [
+              { type: "sig", keyHash: "71".repeat(28) },
+              { type: "sig", keyHash: "72".repeat(28) },
+            ],
+          },
         },
       ],
       plutus_contracts: [
         {
+          address: paymentAddress,
+          spends_input: { tx_hash: inputHash, tx_index: 0 },
           script_hash: "73".repeat(28),
-          version: "plutusV2",
-          purpose: "spend",
-          input_index: 0,
-          datum: { constructor: 0, fields: [{ int: 42 }] },
-          redeemer: { constructor: 1, fields: [{ bytes: "58524159" }] },
-          execution_units: { memory: 5_120_000, steps: 1_432_000_000 },
           bytecode: "5902" + "4e4d01000033222220051200120011".repeat(10),
+          size: 302,
+          valid_contract: true,
+          input: {
+            redeemer: {
+              purpose: "spend",
+              fee: "385412",
+              unit: { steps: 1_432_000_000, mem: 5_120_000 },
+              datum: { hash: "79".repeat(32), value: { constructor: 1, fields: [{ bytes: "58524159" }] } },
+            },
+            datum: { hash: "75".repeat(32), value: { constructor: 0, fields: [{ int: 42 }] } },
+          },
         },
       ],
       assets_minted: [
@@ -254,17 +271,26 @@ export const fullTransactionExample = {
       ],
       voting_procedures: [
         {
+          proposal_tx_hash: "77".repeat(32),
+          proposal_index: 0,
+          voter_role: "DRep",
           voter: "drep1xrayexample8v4c2x0z6l3k9j5h1g7f4d2s8a6p3o9i5u1y7",
-          governance_action: `${"77".repeat(32)}#0`,
-          vote: "yes",
-          anchor: { url: "https://xray.app/governance/example.json", hash: "78".repeat(32) },
+          voter_hex: "7a".repeat(28),
+          vote: "Yes",
         },
       ],
       proposal_procedures: [
         {
+          index: 0,
+          type: "InfoAction",
+          description: { tag: "InfoAction" },
           deposit: "100000000000",
-          reward_account: stakingAddress,
-          action: { type: "info_action", rationale: "Raw-tab governance fixture" },
+          return_address: stakingAddress,
+          expiration: 590,
+          meta_url: "https://xray.app/governance/example.json",
+          meta_hash: "78".repeat(32),
+          withdrawal: [],
+          param_proposal: null,
         },
       ],
     } satisfies TransactionInfo,
