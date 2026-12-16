@@ -15,6 +15,6 @@ npm run build --workspaces=false
 npm run deploy --workspaces=false
 ```
 
-Development and preview use port 10015. The `wiki-mini-apps-cardano-transactions-docs` Worker serves `build/mini-apps/cardano-transactions`
+Development and preview use port 10015. The `wiki-xray-mini-app-cardano-transactions-docs` Worker serves `build/mini-apps/cardano-transactions`
 through its exact path and wildcard route. Rspress builds with base `/mini-apps/cardano-transactions/`; Wrangler uploads
 `build/` so requests keep that prefix. The build does not deploy.
